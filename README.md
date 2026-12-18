@@ -33,11 +33,12 @@ offset that only A stores.
 ## Limitations
 
 - Security after revocation tolerates one corrupted device, revoked before A is compromised, and requires the first
-  device to run key generation honestly.
+  device to run key generation honestly. Unforgeability holds even if the first device is corrupted from the start.
+- Enrollments run one at a time, since the first failed check of a new device freezes later enrollments. Appendix D
+  removes this restriction for a number of enrollments fixed at key generation. A more expensive key generation and
+  enrollment, in MPC and with zero-knowledge proofs, can remove both requirements, and we leave this to future work.
 - We assume that MLWE stays hard given offset hints, and estimate its cost with the lattice estimator.
 - Revocation relies on A erasing offsets and on forward-secure channels.
-- Enrollments run one at a time. Appendix D removes this restriction for a number of enrollments fixed at key
-  generation.
 - Duet signatures can be told apart from the output of the FIPS 204 signer, and the derived keys of one master key
   are linkable.
 
