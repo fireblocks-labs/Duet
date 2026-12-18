@@ -114,12 +114,12 @@ Locations refer to the numbering of [`Duet.pdf`](../Duet.pdf).
 
 ## Table 1 notes
 
-Convention: expected total over all signers per signature, in the smallest configuration (two signers, or three parties with an honest majority), ML-DSA-44, online plus message-independent preprocessing, and the response of an instance counted only if its signer accepts it locally (Duet's basis). Flows count one attempt after the message is chosen, without preprocessing.
+Convention: expected total over all signers per signature, in the smallest configuration (two signers, or three parties with an honest majority), ML-DSA-44, online plus message-independent preprocessing, and the response of an instance counted only if its signer accepts it locally (Duet's basis). Flows count every round of one attempt, including rounds that do not depend on the message. The protocols built on generic MPC or on a helper ([DKLS25], [KOP26], [BdCPST26], [LLWYYZ26], [SSHHY26]) have a preprocessing phase that produces correlated randomness. Its rounds are not counted in the flows, and its communication is the second figure of the cell where reported.
 
 - **[BdCPST26].** Stands for its predecessor [BdCEPT26] (Quorus v1), which is not listed.
 - **[DKLS25].** $14$ flows are the rounds of a whole attempt, which the paper does not split at the message.
 - **[PPS26].** The figure uses parameters for up to $128$ decryptors and excludes ciphertext transfer. Its proof covers semi-honest adversaries.
-- **[RRU26].** The signatures verify with the request salt as the context string.
+- **[RRU26].** The signatures verify with the request salt as the context string. Its $2$ flows are one message-independent round and one online round.
 - **Duet.** The figure uses shares of width $\sqrt{2/3}$ (§6). The row without offsets uses $K=2$ and shares redrawn until the bound is at most $284$ (§6.3, `signing_cost.search(*bounds_no_offsets(284))`).
 - **Published figures.** [CdPENP26] $42$ kB, [RRU26] $42$ kB, [KLLS26] $46$ kB, each counting every response.
 
