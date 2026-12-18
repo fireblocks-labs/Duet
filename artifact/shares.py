@@ -1,6 +1,6 @@
 """Shares: the table chi_sh, its moment bound, the spectral test and the constants U, p_good.
 
-Paper: Definition 4.1 (Adm), Definition 4.2 (Good), lem:adm, lem:joiner (App. B), lem:precert (App. D).
+Paper: Definitions 4.1 (Adm) and 4.2 (Good), Lemmas B.1, B.3 and B.5 (App. B), Lemma D.1 (App. D).
 
 The bounds U_A, U_B are certified in exact rational arithmetic (no floating point in the inequalities).
 The spectrum, the Monte Carlo quantiles and the singular-value comparison use floating point.
@@ -26,7 +26,7 @@ def masses():
 
 def table_checks():
     """Normalization, variance, and the moment bound E[X^{2a}] <= v^a (2a-1)!! for a = 1..27,
-    with v(2a+1) >= 55 v > 36 = 6^2 for the larger a (proof of lem:joiner)."""
+    with v(2a+1) >= 55 v > 36 = 6^2 for the larger a (proof of Lemma B.5)."""
     assert P.TABLE[0] + 2 * sum(P.TABLE[1:]) == 2**64
     p = masses()
     var = sum(a * a * w for a, w in p.items())
@@ -75,7 +75,7 @@ def sv_bound(x):
             np.sqrt(P.tau * spectrum(x[..., P.l:, :]).max(axis=-1)))
 
 
-# ---------------------------------------------------------------- U (Section 5.3), exact
+# ---------------------------------------------------------------- U (App. B), exact
 def exp_lower(x, terms=200):
     """A rational lower bound on exp(x) for rational x > 0 (Taylor polynomial)."""
     assert x > 0
@@ -135,25 +135,25 @@ def U_B():
 
 
 def p_good_lower(eps=P.EPS_A):
-    """p_good^A >= 1 - U_A / eps_A (lem:adm(c))."""
+    """p_good^A >= 1 - U_A / eps_A (Lemma B.3(a))."""
     return 1 - U_A() / eps
 
 
 def honest_enrollments(E=P.E, eps=P.EPS_A):
-    """lem:joiner: (E+1) U_B / (1 - eps_A), and one check U_B / (1 - eps_A)."""
+    """Lemma B.5: (E+1) U_B / (1 - eps_A), and one check U_B / (1 - eps_A)."""
     one = U_B() / (1 - eps)
     return one, (E + 1) * one
 
 
 def precert(N=P.N_SLOTS):
-    """lem:precert: N U_A, 1/(1 - N U_A), N U_B / (1 - N U_A)."""
+    """Lemma D.1: N U_A, 1/(1 - N U_A), N U_B / (1 - N U_A)."""
     ua, ub = U_A(), U_B()
     return N * ua, 1 / (1 - N * ua), N * ub / (1 - N * ua)
 
 
 # ---------------------------------------------------------------- comparisons
 def sv_bounds_matching():
-    """E-04: least integer bounds for the largest-singular-value test (|J| = 1) that reach the
+    """Sec. 6.3: least integer bounds for the largest-singular-value test (|J| = 1) that reach the
     failure bounds U_A and U_B of the spectral test, each with its own best theta."""
     target_A = U_float((P.BA[0] - P.B_V, P.BA[1]), float(P.THETA_A))
     target_B = U_float(P.BB, float(P.THETA_B))
@@ -170,7 +170,7 @@ def sv_bounds_matching():
 
 
 def base_share_quantile(qtl=0.95, trials=200000, seed=5, batch=5000):
-    """T-08: quantile of max_b of the certified bound over base shares s <- chi_sh^{l+k}."""
+    """Sec. 6.3: quantile of max_b of the certified bound over base shares s <- chi_sh^{l+k}."""
     rng = np.random.default_rng(seed)
     vals = []
     for _ in range(trials // batch):

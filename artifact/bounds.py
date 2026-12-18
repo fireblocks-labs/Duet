@@ -39,7 +39,7 @@ def lnR_precert(N=P.N_SLOTS, row=None):
     return t["rej"] + math.log(float(c0))
 
 
-# ---------------------------------------------------------------- lem:unpred
+# ---------------------------------------------------------------- Lemma C.1
 def log2_deltas():
     s2 = P.SIGMA[1]
     x = math.exp(-P.q**2 / (2 * s2**2))
@@ -49,7 +49,7 @@ def log2_deltas():
     return dw, dsh, dhb
 
 
-# ---------------------------------------------------------------- eps_stat (Theorem 5.3, Thm C.10)
+# ---------------------------------------------------------------- eps_stat (Theorem 5.3, Theorem C.10)
 def log2_eps_stat(Q=P.Q, K=P.K, QS=P.QS):
     dw, dsh, dhb = log2_deltas()
     _, b = regularity.certify()
@@ -71,7 +71,7 @@ def log2_eps_stat_precert(Q=P.Q, E=P.E):
     return math.log2(2.0**s + 2.0**extra + 2.0**pre), pre
 
 
-# ---------------------------------------------------------------- lem:tweak, tab:params caption
+# ---------------------------------------------------------------- Lemmas B.2 and B.6, Table 2 caption
 def tweak_numbers():
     w = P.W_A // P.l
     n_tweaks = (math.comb(P.n, w) * 2**w)**P.l

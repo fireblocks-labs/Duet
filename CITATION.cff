@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use Duet or its artifact, please cite the paper.
+title: "Duet: Two-Party ML-DSA with Enrollment, Revocation and Public Key Derivation"
+authors:
+  - name: Fireblocks Labs
+repository-code: https://github.com/fireblocks-labs/Duet
+license: MIT
+preferred-citation:
+  type: generic
+  title: "Duet: Two-Party ML-DSA with Enrollment, Revocation and Public Key Derivation"
+  authors:
+    - name: Fireblocks Labs
+  year: 2026
+  url: https://github.com/fireblocks-labs/Duet

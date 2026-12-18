@@ -1,4 +1,4 @@
-"""Exact posterior of one hint for the share table (rem:hint1, P-19).
+"""Exact posterior of one hint for the share table (Remark 3.7).
 
 For b, o independent with law chi_sh = chi_off and the hint h = b - o, the exact posterior of b
 given h depends on h through floor(h/2) and the parity of h, as for discrete Gaussians of equal

@@ -1,4 +1,4 @@
-"""Communication per signature in Table 1 (tab:comparison) for the cells marked with approx.
+"""Communication per signature in Table 1 for the cells marked with approx.
 
 Convention of the table: expected total over all signers per signature, two signers, online plus
 message-independent preprocessing, the message and the signature not counted, 1 kB = 1000 bytes.

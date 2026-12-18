@@ -1,6 +1,6 @@
 """Signing cost of Duet for ML-DSA-44: rejection constants, success probability, K and bytes.
 
-Paper: Section 6 (Parameters, Cost), Remark C.6, protocol.tex (admissible shares), Table 1 (Duet row).
+Paper: Section 6 (parameters, Sec. 6.3 cost), Remark C.6, Sec. 4.2 (admissible shares), Table 1 (Duet row).
 The device opens the commitment of an instance only if it accepts it.
 
 Model of the success probability of one instance: p = p_glob * alpha_A * alpha_B with
@@ -93,7 +93,7 @@ def lnM(B, s, t=P.T_TAIL):
 
 
 def xi(B, s, t=P.T_TAIL, rmax=4000):
-    """xi of lem:clip: min over integers r >= 1 of r^r/(r+1)^(r+1) exp(-r t B/s + r^2 B^2/(2 s^2))."""
+    """xi of Lemma C.2: min over integers r >= 1 of r^r/(r+1)^(r+1) exp(-r t B/s + r^2 B^2/(2 s^2))."""
     best = math.inf
     for r in range(1, rmax):
         le = (r * math.log(r) - (r + 1) * math.log(r + 1) - r * t * B / s + r * r * B * B / (2 * s * s))
@@ -154,17 +154,17 @@ def duet_bounds():
 
 
 def bounds_no_offsets(b0):
-    """T-08: each party redraws its share until its certified bound is at most b0."""
+    """Sec. 6.3, without offsets: each party redraws its share until its certified bound is at most b0."""
     return (b0 + P.B_V, b0), (b0, b0)
 
 
 def bounds_sv(bA, bB):
-    """E-04: bounds certified by the largest singular value, A with the derivation margin."""
+    """Sec. 6.3: bounds certified by the largest singular value, A with the derivation margin."""
     return (bA + P.B_V, bA), (bB, bB)
 
 
 def bounds_width(sigma_sh):
-    """params.tex:7: bounds scaled with the moment bound 1.002 sigma^2 of a wider table."""
+    """Sec. 6: bounds scaled with the moment bound 1.002 sigma^2 of a wider table."""
     f = math.sqrt(1.002 * sigma_sh**2 / float(P.V))
     return (P.BA[1] * f + P.B_V, P.BA[1] * f), (P.BB[0] * f, P.BB[1] * f)
 
@@ -175,7 +175,7 @@ def duet_row(p2=None):
 
 
 def additive_charge_t(target_log2=-126.0, step=0.01, p2=None):
-    """E-02: least t (step 0.01) at the widths of Table 2 for which K Q_s max_P alpha_P xi_P is below
+    """Remark C.6: least t (step 0.01) at the widths of Table 2 for which K Q_s max_P alpha_P xi_P is below
     2^target, with K the least number of instances with p_att >= 1/2 at that t."""
     A, B = duet_bounds()
     t = P.T_TAIL

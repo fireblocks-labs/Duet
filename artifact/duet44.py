@@ -1,11 +1,11 @@
-"""ML-DSA-44 constants (FIPS 204) and the parameters of Duet in Table 2 (tab:params).
+"""ML-DSA-44 constants (FIPS 204) and the parameters of Duet in Table 2.
 
 Every other script of the artifact imports its constants from here.
 """
 import math
 from fractions import Fraction as F
 
-# ML-DSA-44 (FIPS 204, tab:mldsa)
+# ML-DSA-44 (FIPS 204, Sec. 3.2)
 q, n, k, l = 8380417, 256, 4, 4
 d, tau, eta, beta = 13, 39, 2, 78
 gamma1, gamma2, omega, lam = 2**17, (8380417 - 1) // 88, 80, 128
@@ -18,7 +18,7 @@ TCUT = len(TABLE) - 1                      # tail cut 6
 SIGMA_SH = math.sqrt(2 / 3)
 V = F(668, 1000)                           # moment bound v
 
-# Admissibility and good base shares (tab:params, lem:joiner, lem:precert)
+# Admissibility and good base shares (Table 2, Lemmas B.5 and D.1)
 J_TAU = n // (2 * tau)                     # j_tau = 3
 NU = F(n, 2 * tau)                         # nu = n / (2 tau) = 3.282...
 W_A = 16                                   # tweak weight
@@ -26,17 +26,17 @@ B_V = W_A * math.sqrt(tau / l)             # = 8 sqrt(39) < 50
 BA = (554, 504)                            # (B^A_1, B^A_2), B^A_1 includes B_v
 BB = (568, 568)                            # B^B_1 = B^B_2
 THETA_A = F(2309, 10**6)                   # theta_A = 2.309e-3
-THETA_B = F(2441, 10**6)                   # theta for U_B in lem:joiner = 2.441e-3
+THETA_B = F(2441, 10**6)                   # theta for U_B in Lemma B.5 = 2.441e-3
 EPS_A = F(1, 2**14)                        # eps_A
 SLACK = F(1, 2**32)                        # implementation margin
 
-# Signing (tab:params)
+# Signing (Table 2)
 SIGMA = (22000, 7000)                      # (sigma_1, sigma_2)
 T_TAIL = 8.0                               # t_1 = t_2
 K = 5
 DELTA_S = DELTA_C = 2.0**-64
 
-# Limits of cor:main44
+# Limits of Corollary 6.1
 QS, E, Q = 2**48, 2**10, 2**64
 N_SLOTS = 1025                             # capacity N of App. D
 

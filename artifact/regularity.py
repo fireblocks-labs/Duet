@@ -1,4 +1,4 @@
-"""Regularity of commitments (lem:regularity, App. A) for ML-DSA-44 with sigma = (22000, 7000).
+"""Regularity of commitments (Lemma A.2, App. A) for ML-DSA-44 with sigma = (22000, 7000).
 
 Writes S = sum_{t=1}^n C(n,t) Upsilon_t = eps_reg.
   numeric()   evaluates log2 S with mpmath (diagnostic, prints the dominant term t = n);
